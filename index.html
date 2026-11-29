@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>0x00000_FATAL_ERROR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        /* Агрессивная тряска всего экрана */
+        @keyframes screenShake {
+            0% { transform: translate(0,0) rotate(0deg); }
+            20% { transform: translate(-6px, 6px) rotate(-2deg); }
+            40% { transform: translate(6px, -6px) rotate(2deg); }
+            60% { transform: translate(-6px, -6px) rotate(-2deg); }
+            80% { transform: translate(6px, 6px) rotate(2deg); }
+            100% { transform: translate(0,0) rotate(0deg); }
+        }
+
+        /* Глитч-эффект для текста */
+        @keyframes textGlitch {
+            0% { text-shadow: 5px 0 #ff0000, -5px 0 #0000ff; filter: blur(0px); opacity: 1; }
+            10% { text-shadow: -5px 0 #ff0000, 5px 0 #0000ff; filter: blur(2px); opacity: 0.8; }
+            20% { text-shadow: 5px 0 #0000ff, -5px 0 #ff0000; filter: blur(0px); opacity: 1; }
+            50% { transform: skewX(10deg); }
+            100% { text-shadow: 5px 0 #ff0000, -5px 0 #0000ff; filter: blur(3px); }
+        }
+
+        @keyframes bgFlicker {
+            0%, 100% { background-color: #000; }
+            98% { background-color: #000; }
+            98.5% { background-color: #3a0000; }
+            99% { background-color: #000; }
+            99.5% { background-color: #1a1a1a; }
+        }
+
+        body {
+            background-color: #000;
+            color: #555;
+            font-family: 'VT323', monospace;
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: screenShake 0.07s infinite, bgFlicker 3s infinite;
+            cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.4) 1px, transparent 1px, transparent 2px);
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .center-box {
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+            max-width: 900px;
+            pointer-events: none;
+        }
+
+        h1 {
+            color: #ff0000;
+            font-size: 110px;
+            letter-spacing: 20px;
+            margin: 0 0 40px 0;
+            animation: textGlitch 0.05s infinite;
+            text-transform: uppercase;
+        }
+
+        p.despair {
+            font-size: 38px;
+            color: #444;
+            line-height: 1.1;
+            border-top: 5px solid #500;
+            border-bottom: 5px solid #500;
+            padding: 40px 0;
+            background: rgba(20, 0, 0, 0.8);
+            animation: screenShake 0.1s infinite;
+        }
+
+        .flash-word {
+            position: absolute;
+            font-size: 60px;
+            color: #ff0000;
+            font-weight: bold;
+            text-shadow: 0 0 40px #ff0000;
+            opacity: 0;
+            animation: flashZap 1.2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes flashZap {
+            0%, 100% { opacity: 0; transform: scale(0.2) rotate(45deg); }
+            5% { opacity: 1; transform: scale(1.6) rotate(-20deg); }
+            10% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<!-- 
+    [СИСТЕМНЫЙ КРАХ // ТУМАН]
+    MAP_NAME: gm_sector_fog_origin
+    LINK: https://steamcommunity.com/sharedfiles/filedetails/?id=XXXXXXXXX
+-->
+
+<!-- Музыка берется прямо с GitHub -->
+<audio id="bg-audio" loop preload="auto" src="fog.mp3"></audio>
+
+<div class="center-box">
+    <h1>КОНЕЦ НЕИЗБЕЖЕН</h1>
+    <p class="despair">
+        ГЕОМЕТРИЯ ПАМЯТИ РАЗРУШЕНА.<br>
+        ТУМАН ПОГЛОТИЛ СОЛНЦЕ И ВСЮ РЕАЛЬНОСТЬ.<br>
+        ТЫ — ВСЕГО ЛИШЬ ОШИБКА В ПУСТОТЕ.<br>
+        ВЫХОДА НЕТ.
+    </p>
+</div>
+
+<div class="flash-word" style="top: 5%; left: 10%; animation-delay: 0.1s;">ВЕНТИЛЬ</div>
+<div class="flash-word" style="bottom: 12%; right: 5%; animation-delay: 0.6s;">В ПЕЧЬ</div>
+<div class="flash-word" style="top: 15%; right: 20%; animation-delay: 1.2s;">ТРИ ЧЕРЕПА</div>
+<div class="flash-word" style="bottom: 25%; left: 12%; animation-delay: 0.4s;">РИТУАЛ</div>
+<div class="flash-word" style="top: 45%; left: 2%; animation-delay: 1.9s;">СОЖГИ ИХ</div>
+<div class="flash-word" style="bottom: 8%; left: 45%; animation-delay: 2.3s;">НЕ СМОТРИ</div>
+
+<script>
+    const audio = document.getElementById('bg-audio');
+    audio.volume = 1.0;
+
+    let isStarted = false;
+    function playAudio() {
+        if (!isStarted) {
+            audio.play().then(() => {
+                isStarted = true;
+                document.body.style.animationDuration = "0.03s";
+            }).catch(e => console.log(e));
+        }
+    }
+
+    // Звук включится от любого клика
+    window.addEventListener('click', playAudio);
+    window.addEventListener('keydown', playAudio);
+    window.addEventListener('touchstart', playAudio);
+
+    // Глитч инверсии
+    setInterval(() => {
+        document.body.style.filter = "invert(100%)";
+        setTimeout(() => { document.body.style.filter = "none"; }, 80);
+    }, 3300);
+</script>
+
+</body>
+</html>
